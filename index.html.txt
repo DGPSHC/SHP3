@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SHP3 - Shree Housing Phase-3</title>
+<style>
+body{font-family:Arial;margin:0;background:#f2f4f7}
+.header{background:#1a3a5c;color:#fff;text-align:center;padding:20px 10px}
+.card{background:#fff;margin:12px;padding:16px;border-radius:12px;box-shadow:0 2px 8px #ddd}
+.btn{width:100%;padding:13px;border:0;border-radius:10px;font-size:16px;margin-top:10px}
+.green{background:#1e9e5a;color:#fff}.blue{background:#1a3a5c;color:#fff}.orange{background:#ff7a00;color:#fff}
+input{width:100%;padding:12px;margin-top:8px;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+.small{color:#666;font-size:13px}
+</style>
+</head>
+<body>
+<div id="loginPage">
+<div class="header"><div style="font-size:45px">🏢</div><h2>SHP3</h2><p>Shree Housing Phase-3<br>Banker Housing, Durgapur</p></div>
+<div class="card"><h3>Member Login</h3>
+<input id="flat" placeholder="Flat No. - Jemon 6B">
+<input id="phone" placeholder="Phone No.">
+<button class="btn green" onclick="login()">Login</button>
+<p class="small">Example: 6B / 9046607639<br>Admin Login: ADMIN / 1234</p>
+<button class="btn blue" onclick="alert('Chrome Menu > Add to Home Screen > Install')">📲 Install App</button>
+</div>
+</div>
+<div id="memberPage" style="display:none">
+<div class="header"><h2>Member Dashboard</h2><p id="welcome"></p></div>
+<div class="card"><h2>Due: Rs 1500</h2><p>December 2026 - Unpaid</p><p class="small"><b>Bank Transfer Only - No Auto Pay</b><br>Axis Bank, Budbud Branch<br>A/c: ******2830<br>IFSC: UTIB0005249<br>President: Uday Chand Ghatak (4B)<br>Treasurer: Souvik Mukherjee (6B)</p>
+<button class="btn green" onclick="alert('Bank App theke transfer koro')">Pay via Bank Transfer</button></div>
+<div class="card"><h3>UTR Upload</h3><input id="utr" placeholder="UTR No. bosao"><button class="btn blue" onclick="submitUTR()">Submit UTR</button><p id="utrMsg" class="small"></p></div>
+<div class="card"><h3>Receipt</h3><button class="btn orange" onclick="alert('Treasurer approve korle Receipt download hobe')">Download Receipt</button></div>
+<div class="card"><h3>Announcements</h3><p>📢 December Bill Ready - Rs 1500<br>🎂 Birthday: Ekhane asbe</p></div>
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+<div id="adminPage" style="display:none">
+<div class="header"><h2>Admin Dashboard</h2><p>Treasurer: Souvik Mukherjee (6B)</p></div>
+<div class="card"><h2>Collection: Rs 42,000</h2><p>Expense: Rs 38,500 | Balance: Rs 3,500<br>Paid: 42 | Pending: 14</p></div>
+<div class="card"><button class="btn green" onclick="alert('Khorcha Entry')">+ Add Expense</button><button class="btn blue" onclick="alert('56 ta bill toiri')">Generate 56 Bills</button><button class="btn orange" onclick="alert('UTR Approve koro')">Approve Payments</button><button class="btn blue" onclick="alert('Announcement pathano')">Send Announcement</button></div>
+<button class="btn" onclick="logout()">Logout</button>
+</div>
+<script>
+const users={"1A":"9475858673","1B":"9876543210","1C":"9872856571","1D":"9434490153","1E":"8101440612","1F":"7063079049","1G":"7647063788","2A":"9348997402","2B":"9093424070","2C":"9332668690","2D":"6000314229","2E":"8695394019","2F":"9531528814","2G":"9434646400","3A":"9476325761","3B":"9064639873","3C":"9610808624","3D":"7407135100","3E":"7908694543","3F":"7586838490","3G":"7004418634","4A":"7908570565","4B":"9832200187","4C":"8617304060","4D":"8918967782","4E":"7893605708","4F":"7001175505","4G":"9953270460","5A":"8709601747","5B":"7679610626","5C":"9434653336","5D":"7001468334","5E":"9734201203","5F":"7319398789","5G":"7501211955","6A":"9434712910","6B":"9046607639","6C":"7903558006","6D":"9434388892","6E":"7001302934","6F":"7585893698","6G":"9332678106","7A":"7602412058","7B":"8371909068","7C":"9434215644","7D":"7407032600","7E":"8617539335","7F":"7001175505","7G":"7018366582","8A":"8116310799","8B":"9474640661","8C":"7001175505","8D":"8309603705","8E":"9647518818","8F":"7908602018","8G":"8967000260"};
+const names={"1A":"Sudhi Ranjan Mondal","1B":"Manoj Kumar Tiwari","1C":"Manosh Paramanik","1D":"PN Chattaraj","1E":"Manas Saha","1F":"Subrasuchi Chakraborty","1G":"Bijoy Soren","2A":"Ananda Mohan Dey","2B":"Nirmal Kumar Mandal","2C":"Joydev Maity","2D":"Ranjit Biswas","2E":"Pijush Biswas","2F":"Pinaki Biswas","2G":"Mrinmoy Banerjee","3A":"Tuhin Basu","3B":"Tarun Biswas","3C":"Pradyut Tiwari","3D":"Sudipto Goswami","3E":"Tripurari Kundu","3F":"Piu Saha","3G":"Pradip Banerjee","4A":"SK Roy","4B":"Uday Chand Ghatak","4C":"Amitavo Khan","4D":"Chandan Patra","4E":"Mohan Kundu","4F":"Builder","4G":"Maya Roy","5A":"Ranjit Kumar","5B":"Pritom Chakraborty","5C":"Suprio Mondal","5D":"Santanu Mukherjee","5E":"Arpendu Halder","5F":"Uma Chakraborty","5G":"Rupesh Pandit","6A":"Swadesh Mondal","6B":"Souvik Mukherjee","6C":"Shayamal Dey","6D":"Bidyut Mukherjee","6E":"Rajib Kumar Chatterjee","6F":"Monojit Kaviraj","6G":"Uttam Chakraborty","7A":"Debjani Roy","7B":"Arup Banerjee","7C":"Pradyut Mukherjee","7D":"Tirtha Raj Banerjee","7E":"Tanmoy Pal","7F":"Builder","7G":"Abhijeet Bhattacharjee","8A":"Sarmistha Mukherjee","8B":"Prem Shankar Choubey","8C":"Builder","8D":"Mekhola Das","8E":"Chandan Das","8F":"Amrita Ghosh","8G":"Suvra Banerjee"};
+function login(){let f=document.getElementById('flat').value.trim().toUpperCase();let p=document.getElementById('phone').value.trim();if(f==="ADMIN" && p==="1234"){document.getElementById('loginPage').style.display='none';document.getElementById('adminPage').style.display='block';return;}if(users[f]===p){document.getElementById('loginPage').style.display='none';document.getElementById('memberPage').style.display='block';document.getElementById('welcome').innerText="Flat "+f+" - "+(names[f]||"");}else alert("Flat / Phone milche na. Example: 6B / 9046607639");}
+function submitUTR(){let u=document.getElementById('utr').value;if(!u) return alert("UTR dao");document.getElementById('utrMsg').innerText="✅ UTR "+u+" joma hoyeche. Treasurer approve korle Receipt pabe.";}
+function logout(){location.reload();}
+</script>
+</body>
+</html>
